@@ -1,0 +1,96 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production builds
+dist/
+build/
+frontend/dist/
+backend/__pycache__/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example  # KEEP .env.example for submission!
+
+# Docker
+.dockerignore
+Dockerfile.*
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Backend Python
+backend/__pycache__/
+backend/.pytest_cache/
+backend/htmlcov/
+backend/.coverage
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temp files
+*.tmp
+*.temp
+
+# Runtime data
+*.pid
+*.seed
+*.pid.lock
+
+# Keys & Secrets (KEEP .env.example)
+*.key
+*.pem
+*.p12
+*.crt
+*.cer
+*.jks
+keystore
+
+# Project-specific
+sentiment-platform/.git/
+sentiment-platform/README.md.bak
+sentiment-platform/ARCHITECTURE.md.bak
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store

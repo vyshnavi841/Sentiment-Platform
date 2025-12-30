@@ -1,0 +1,17 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+asyncpg
+python-dotenv
+transformers
+torch==2.2.2+cpu
+redis
+faker
+httpx
+tenacity
+
+pytest
+pytest-asyncio
+pytest-cov

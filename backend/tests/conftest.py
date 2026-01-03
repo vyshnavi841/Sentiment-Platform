@@ -1,29 +1,36 @@
-import sys
 import os
+import sys
+import pytest
+from fastapi.testclient import TestClient
+from httpx import AsyncClient, ASGITransport
+
+# Ensure app is importable
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
-import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
-import asyncio
-
-# Set test database BEFORE importing app
-os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///C:/Users/vyshn/sentiment-platform/backend/test.db"
+# Test-safe environment
+os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test.db"
 os.environ["REDIS_HOST"] = "disabled"
 
 from main import app
-from models.database import engine, Base
 
 
-# Create tables once for all tests
-async def _create_tables():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
-asyncio.run(_create_tables())
-
-
-@pytest_asyncio.fixture
+# -----------------------------
+# HTTP ASYNC CLIENT (API tests)
+# -----------------------------
+@pytest.fixture
 async def async_client():
     transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as client:
+    async with AsyncClient(
+        transport=transport,
+        base_url="http://test"
+    ) as client:
+        yield client
+
+
+# -----------------------------
+# SYNC CLIENT (WebSocket tests)
+# -----------------------------
+@pytest.fixture
+def sync_client():
+    with TestClient(app) as client:
         yield client

@@ -11,7 +11,7 @@ redis
 faker
 httpx
 tenacity
-
+aiosqlite
 pytest
 pytest-asyncio
 pytest-cov

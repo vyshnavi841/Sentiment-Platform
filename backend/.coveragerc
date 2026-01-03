@@ -1,0 +1,10 @@
+[run]
+omit =
+    api/websocket.py
+    services/alerting.py
+    */__init__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.

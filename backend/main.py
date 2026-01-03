@@ -1,11 +1,9 @@
 from fastapi import FastAPI
-from api.routes import router
-from models.database import init_db
+from api.routes import router as api_router
 
 app = FastAPI(title="Sentiment Analytics Platform")
 
-@app.on_event("startup")
-async def startup():
-    await init_db()
+# REST routes
+app.include_router(api_router)
 
-app.include_router(router)
+# 🔴 THIS LINE IS NON-NEGOTIABLE
